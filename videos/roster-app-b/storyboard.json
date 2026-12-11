@@ -1,0 +1,30 @@
+{
+  "title": "US Endo IT Asset Management - Half B (Kristal Hartfield)",
+  "max_seconds": 150,
+  "scenes": [
+    {"beat": "section",
+     "say": "I'm Kristal Hartfield. The dashboard tells us which assets need attention because their warranty or operating-system support is ending soon or already ended. On December ninth, the dashboard showed two warranties due within sixty days and thirty-seven expired.",
+     "show": [{"image": "shots/summary.png"}, {"image": "shots/summary-expired-list.png", "at": 0.7}]},
+    {"beat": "payoff",
+     "say": "I'll update one fictional warranty date, save it, and return to the dashboard. The total moves when the saved date crosses the reporting cutoff, which means the help desk can see what needs attention without opening every asset record.",
+     "show": [{"image": "shots/warranty-edit.png"}, {"image": "shots/summary-after-edit.png", "at": 0.45}]},
+    {"beat": "body",
+     "say": "We didn't build three dashboard totals our charter promised: available, assigned, and assets by age. In Phase Seven we fixed the empty live database and the login first, and left those totals for this phase. The tradeoff is that a manager still filters the asset list to get those numbers.",
+     "show": [{"image": "shots/summary-cards.png"}]},
+    {"beat": "body",
+     "say": "Our weakest evidence is the outside usability test. Francis Hampton found her way around, but the live database was empty during her November twentieth review, so she couldn't complete two of her three tasks. She also found that clicking a dashboard count crashed the page; that's fixed now.",
+     "show": [{"image": "shots/summary.png"}, {"step": 1, "at": 0.3}]},
+    {"beat": "body",
+     "say": "We still don't know how long Francis would take to find an asset's owner and warranty on the populated build. We recorded a baseline of about three hours across the old systems. To find out whether we meet the thirty-second target, I'd ask her to repeat that lookup on the live app, unaided, and record her time and whether both answers were correct.",
+     "show": [{"step": 2}]},
+    {"beat": "body",
+     "say": "A question about Corey's build is why we used one account type. We considered separate manager and technician views, and our risk plan kept one account type to fit the time we had. When the course required a login, we added sign-in and kept that single account type. The tradeoff is that signed-in users share the same level of access.",
+     "show": [{"step": 3}]},
+    {"beat": "body",
+     "say": "Next time, I'd confirm the reviewer's exact asset and user records exist on the deployed server before the session. A working login alone didn't tell us that.",
+     "show": [{"step": 4}]},
+    {"beat": "close",
+     "say": "We've shown what the app does with populated records. The next step is measuring how quickly a technician can use it on their own.",
+     "show": [{"image": "shots/summary.png"}, {"step": 5, "at": 0.4}]}
+  ]
+}

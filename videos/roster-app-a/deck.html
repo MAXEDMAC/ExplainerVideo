@@ -1,0 +1,349 @@
+<!doctype html>
+<!--
+  The slide deck for one video. snap.py photographs each slide at 1920x1080 by opening
+  deck.html?step=N&capture=1, so every slide is a <section class="plate" data-step="N">.
+  Open this file in a browser to see all the slides stacked as one page.
+
+  The look (Dr. Marshall's video standards):
+    - ONE big simple picture per slide, with a short headline above it.
+    - ONE accent phrase in the headline: wrap it in <em>.
+    - A dotted backdrop, navy background, gold for the one thing that matters.
+    - Almost no other words. Draw the idea; don't write it out.
+    - One new thing per slide, so the picture changes every 4 to 6 seconds.
+    - Never another company's logo or mascot.
+
+  The parts:
+    .headline     a few words; <em> is the accent phrase
+    .art          one inline SVG drawing, centred
+    .list         numbered items; data-on="N" on the plate lights item N
+    [data-part]   pieces of a drawing that appear over several slides:
+                  data-build="N" on the plate shows parts 1..N
+    data-same-as  copy another slide's contents (use it with data-build)
+
+  Screenshots of your live site don't go here. Put them in shots/ and use
+  {"image": "shots/name.png"} in storyboard.json.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root {
+  --bg: #0f1b2d; --dots: #213656; --surface: #1d3150; --side: #16263d; --line: #08111e;
+  --fg: #eaf0f7; --muted: #9fb3c8; --dim: #3d5576; --blue: #5aaef2; --screen: #2f6aa3;
+  --accent: #ffcc00; --mark: rgba(255, 204, 0, .18);
+  --display: "Bricolage Grotesque", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 600 1rem/1.4 var(--display);
+  padding: 2rem 16px 4rem }
+.page-head { max-width: 60rem; margin: 0 auto 2rem }
+.page-head h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 0 0 .4rem; font-weight: 800 }
+.page-head p { color: var(--muted); margin: 0; font-weight: 400; font-family: var(--body) }
+
+.plate { max-width: 60rem; margin: 0 auto 1.5rem; aspect-ratio: 16 / 9; background: var(--bg);
+  border-radius: 14px; position: relative; overflow: hidden; font-size: clamp(8px, 1.6vw, 16px);
+  display: flex; flex-direction: column; align-items: center; padding: 3.2% 4% 2%;
+  outline: 1px solid var(--dim) }
+.plate::before { content: ""; position: absolute; inset: 38% 0 0 0; z-index: 0;
+  background: radial-gradient(circle, var(--dots) 1.8px, transparent 2.2px) 0 0 / 12px 12px;
+  -webkit-mask: linear-gradient(to bottom, transparent 0, #000 22%);
+          mask: linear-gradient(to bottom, transparent 0, #000 22%);
+  clip-path: polygon(0 18%, 8% 14%, 14% 20%, 22% 8%, 30% 16%, 38% 6%, 47% 14%, 55% 4%, 63% 12%,
+    71% 2%, 79% 12%, 86% 6%, 93% 14%, 100% 8%, 100% 100%, 0 100%) }
+.plate > * { position: relative; z-index: 1 }
+
+.headline { font-size: 3.6em; font-weight: 800; letter-spacing: -.02em; line-height: 1.05;
+  margin: 0; text-align: center; text-wrap: balance; max-width: 22em }
+.headline em { font-style: normal; color: var(--accent) }
+.art { flex: 1; width: 100%; display: grid; place-items: center; min-height: 0 }
+.art svg { height: 100%; max-height: 34em; width: auto; max-width: 100%; overflow: visible }
+.art svg .o { stroke: var(--line); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round }
+.art svg .top { fill: var(--surface) }
+.art svg .side { fill: var(--side) }
+.art svg .acc { fill: var(--accent) }
+.art svg .fg { fill: var(--fg) }
+.art svg .dim { fill: var(--dim) }
+.art svg text { font-family: var(--display); font-weight: 800; fill: var(--fg) }
+[data-part] { opacity: 0 }
+
+.list { list-style: none; margin: auto 0; padding: 0; display: grid; gap: .5em; font-size: 2.8em; font-weight: 800 }
+.list li { display: flex; gap: .6em; align-items: baseline; color: var(--dim) }
+.list li span { font: 400 .5em var(--mono) }
+.list li.on { color: var(--fg) }
+.list li.on span { color: var(--accent) }
+
+/* capture mode: one slide fills the 1920x1080 frame */
+html.capture body { padding: 0; height: 100vh; overflow: hidden }
+html.capture .page-head, html.capture .plate:not(.shown) { display: none }
+html.capture .plate { max-width: none; width: 100vw; height: 100vh; margin: 0; border-radius: 0;
+  outline: none; font-size: 22px; padding: 50px 140px 60px 140px }
+</style>
+</head>
+<body>
+<header class="page-head">
+  <h1>US Endo IT Asset Management: Half A</h1>
+  <p>The slides from our video, in order.</p>
+</header>
+
+<!-- scene 2, first half: answers were split across three old records -->
+<section class="plate" data-step="1">
+  <h2 class="headline">Answers lived in <em>three places</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 760 320" aria-hidden="true">
+      <rect class="o side" x="32" y="42" width="200" height="230" rx="18"/>
+      <rect class="o top" x="20" y="30" width="200" height="230" rx="18"/>
+      <rect class="o" fill="var(--screen)" x="60" y="70" width="120" height="80" rx="8"/>
+      <rect class="dim" x="75" y="88" width="60" height="10" rx="5"/>
+      <rect class="dim" x="75" y="108" width="85" height="10" rx="5"/>
+      <line class="o" x1="120" y1="150" x2="120" y2="172"/>
+      <line class="o" x1="95" y1="174" x2="145" y2="174"/>
+      <text x="120" y="228" font-size="24" text-anchor="middle">Monitoring</text>
+
+      <rect class="o side" x="292" y="42" width="200" height="230" rx="18"/>
+      <rect class="o top" x="280" y="30" width="200" height="230" rx="18"/>
+      <path class="o fg" d="M340 62 L405 62 L425 82 L425 180 L340 180 Z"/>
+      <rect class="dim" x="355" y="95" width="55" height="9" rx="4"/>
+      <rect class="dim" x="355" y="118" width="55" height="9" rx="4"/>
+      <rect class="dim" x="355" y="141" width="40" height="9" rx="4"/>
+      <text x="380" y="228" font-size="24" text-anchor="middle">Printers</text>
+
+      <rect class="o side" x="552" y="42" width="200" height="230" rx="18"/>
+      <rect class="o top" x="540" y="30" width="200" height="230" rx="18"/>
+      <rect class="o fg" x="585" y="65" width="110" height="115" rx="6"/>
+      <path stroke="var(--dim)" stroke-width="3" d="M585 94 H695 M585 123 H695 M585 152 H695 M622 65 V180 M658 65 V180"/>
+      <text x="640" y="228" font-size="24" text-anchor="middle">Servers</text>
+    </svg>
+  </div>
+</section>
+
+<!-- scene 2, second half: 46 of 150 users on computers five or more years old -->
+<section class="plate" data-step="2">
+  <h2 class="headline"><em>46 of 150</em> PCs were 5+ years old</h2>
+  <div class="art">
+    <svg viewBox="0 0 442 292" aria-hidden="true">
+      <rect class="acc" x="0" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="30" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="60" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="90" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="120" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="150" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="180" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="210" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="240" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="270" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="300" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="330" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="360" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="390" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="420" y="0" width="22" height="22" rx="4"/>
+      <rect class="acc" x="0" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="30" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="60" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="90" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="120" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="150" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="180" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="210" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="240" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="270" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="300" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="330" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="360" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="390" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="420" y="30" width="22" height="22" rx="4"/>
+      <rect class="acc" x="0" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="30" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="60" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="90" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="120" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="150" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="180" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="210" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="240" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="270" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="300" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="330" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="360" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="390" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="420" y="60" width="22" height="22" rx="4"/>
+      <rect class="acc" x="0" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="30" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="60" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="90" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="120" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="150" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="180" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="210" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="240" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="270" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="300" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="330" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="360" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="390" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="420" y="90" width="22" height="22" rx="4"/>
+      <rect class="dim" x="0" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="30" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="60" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="90" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="120" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="150" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="180" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="210" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="240" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="270" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="300" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="330" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="360" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="390" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="420" y="120" width="22" height="22" rx="4"/>
+      <rect class="dim" x="0" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="30" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="60" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="90" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="120" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="150" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="180" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="210" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="240" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="270" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="300" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="330" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="360" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="390" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="420" y="150" width="22" height="22" rx="4"/>
+      <rect class="dim" x="0" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="30" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="60" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="90" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="120" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="150" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="180" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="210" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="240" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="270" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="300" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="330" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="360" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="390" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="420" y="180" width="22" height="22" rx="4"/>
+      <rect class="dim" x="0" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="30" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="60" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="90" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="120" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="150" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="180" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="210" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="240" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="270" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="300" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="330" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="360" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="390" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="420" y="210" width="22" height="22" rx="4"/>
+      <rect class="dim" x="0" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="30" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="60" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="90" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="120" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="150" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="180" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="210" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="240" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="270" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="300" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="330" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="360" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="390" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="420" y="240" width="22" height="22" rx="4"/>
+      <rect class="dim" x="0" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="30" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="60" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="90" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="120" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="150" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="180" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="210" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="240" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="270" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="300" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="330" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="360" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="390" y="270" width="22" height="22" rx="4"/>
+      <rect class="dim" x="420" y="270" width="22" height="22" rx="4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- scene 6, middle: the one-time manual load -->
+<section class="plate" data-step="3">
+  <h2 class="headline">Load the sample records <em>once</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 340" aria-hidden="true">
+      <rect class="o side" x="62" y="122" width="170" height="120" rx="16"/>
+      <rect class="o top" x="50" y="110" width="170" height="120" rx="16"/>
+      <rect class="dim" x="80" y="140" width="110" height="12" rx="6"/>
+      <rect class="dim" x="80" y="165" width="80" height="12" rx="6"/>
+      <text x="135" y="212" font-size="24" text-anchor="middle">Batch</text>
+      <path class="o acc" d="M240 160 L370 160 L370 140 L420 172 L370 204 L370 184 L240 184 Z"/>
+      <circle class="o acc" cx="315" cy="95" r="34"/>
+      <text x="315" y="106" font-size="30" text-anchor="middle" style="fill:var(--line)">1×</text>
+      <path class="o side" d="M450 90 L450 270 A100 30 0 0 0 650 270 L650 90 Z"/>
+      <ellipse class="o top" cx="550" cy="90" rx="100" ry="30"/>
+      <path fill="none" stroke="var(--line)" stroke-width="5" d="M450 150 A100 30 0 0 0 650 150 M450 210 A100 30 0 0 0 650 210"/>
+    </svg>
+  </div>
+</section>
+
+<!-- scene 6, end: the outside review hit an empty database, two of three tasks blocked -->
+<section class="plate" data-step="4">
+  <h2 class="headline">The review found it <em>empty</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 340" aria-hidden="true">
+      <path fill="var(--bg)" stroke="var(--dim)" stroke-width="5" stroke-dasharray="14 10" d="M60 80 L60 260 A100 30 0 0 0 260 260 L260 80"/>
+      <ellipse fill="var(--bg)" stroke="var(--dim)" stroke-width="5" stroke-dasharray="14 10" cx="160" cy="80" rx="100" ry="30"/>
+      <rect class="o side" x="352" y="42" width="300" height="270" rx="18"/>
+      <rect class="o top" x="340" y="30" width="300" height="270" rx="18"/>
+      <path fill="none" stroke="var(--fg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M375 92 L392 110 L422 72"/>
+      <text x="450" y="104" font-size="28">Task 1</text>
+      <path fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" d="M378 152 L418 192 M418 152 L378 192"/>
+      <text x="450" y="184" font-size="28" style="fill:var(--accent)">Task 2</text>
+      <path fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" d="M378 230 L418 270 M418 230 L378 270"/>
+      <text x="450" y="262" font-size="28" style="fill:var(--accent)">Task 3</text>
+    </svg>
+  </div>
+</section>
+
+<script>
+(function () {
+  document.querySelectorAll(".plate[data-same-as]").forEach(function (p) {
+    var src = document.querySelector('.plate[data-step="' + p.dataset.sameAs + '"]');
+    if (src) p.innerHTML = src.innerHTML;
+  });
+  document.querySelectorAll(".plate[data-build]").forEach(function (p) {
+    p.querySelectorAll("[data-part]").forEach(function (el) {
+      el.style.opacity = +el.dataset.part <= +p.dataset.build ? 1 : 0;
+    });
+  });
+  document.querySelectorAll(".plate[data-on]").forEach(function (p) {
+    p.querySelectorAll(".list li").forEach(function (li, i) {
+      li.classList.toggle("on", i + 1 === +p.dataset.on);
+    });
+  });
+  var q = new URLSearchParams(location.search);
+  if (q.get("capture") !== "1") return;
+  document.documentElement.classList.add("capture");
+  var el = document.querySelector('.plate[data-step="' + q.get("step") + '"]');
+  if (el) el.classList.add("shown");
+})();
+</script>
+</body>
+</html>

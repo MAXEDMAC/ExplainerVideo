@@ -15,10 +15,10 @@ storyboard. Read [README.md](README.md) for the steps and
 ## Rules
 
 1. **Never run `voice.py <slug> --confirm` until the student has said they've
-   read `script.md` aloud and are happy with it.** It spends ElevenLabs credits,
+   read `videos/<slug>/script.md` aloud and are happy with it.** It spends ElevenLabs credits,
    which can't be refunded. Always show the dry run (`voice.py <slug>`) first,
    with the credit cost. `--preview` is free and fine to run any time.
-2. **Never edit `script.md`.** It's generated. Edit `storyboard.json`, then run
+2. **Never edit `videos/<slug>/script.md`.** It's generated. Edit `storyboard.json`, then run
    `python3 scripts/storyboard.py <slug> --confirm`.
 3. **Run `python3 scripts/lint.py <slug>` before showing a draft.** Zero `block`
    findings. Follow STANDARDS.md section 2 when you write: short sentences,

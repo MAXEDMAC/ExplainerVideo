@@ -1,0 +1,115 @@
+{
+  "title": "US Endo IT Asset Management - Half A (Corey McMillian)",
+  "max_seconds": 150,
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "scenes": [
+    {
+      "beat": "hook",
+      "say": "I'm Corey McMillian. For our project, we replaced US Endo's three separate asset records with one live app where a help-desk technician finds any asset's owner, warranty, and lifecycle dates in one search, and its expired-warranty alert matched a hand count of the live data exactly.",
+      "show": [
+        {
+          "image": "shots/public-page.png"
+        }
+      ]
+    },
+    {
+      "beat": "body",
+      "say": "Before this, technicians pieced answers together from remote-monitoring software, a Word printer tracker, and an Excel server file, while forty-six of one hundred fifty users were on computers at least five years old.",
+      "show": [
+        {
+          "image": "shots/public-page.png"
+        },
+        {
+          "image": "shots/scene2-printers.png",
+          "at": 0.3
+        },
+        {
+          "image": "shots/scene2-users.png",
+          "at": 0.58
+        }
+      ]
+    },
+    {
+      "beat": "body",
+      "say": "The asset detail brings the assignee, location, warranty end date, and operating-system end-of-life date together, which means a technician can check who has a machine and whether it's due for replacement in one place.",
+      "show": [
+        {
+          "image": "shots/asset-detail.png"
+        }
+      ]
+    },
+    {
+      "beat": "body",
+      "say": "From our public page, a technician can sign in and go straight to the inventory. If I try to open the dashboard while signed out, the app sends me to sign-in.",
+      "show": [
+        {
+          "image": "shots/public-signin-link.png"
+        },
+        {
+          "image": "shots/signed-out-redirect.png",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "beat": "payoff",
+      "say": "I'll search for a fictional asset by hostname, open its detail, and check it out. At midpoint, checkout left assets marked unassigned. Our Phase Seven retest confirmed that checkout set both the status and the assignee. The app stops me if I leave the date or location blank. Once I provide both, the assignment shows who received the asset, which means the help desk can see who took the equipment and follow up.",
+      "show": [
+        {
+          "image": "shots/assets-search.png"
+        },
+        {
+          "image": "shots/asset-checkout.png",
+          "at": 0.2
+        },
+        {
+          "image": "shots/checkout-missing-field.png",
+          "at": 0.55
+        },
+        {
+          "image": "shots/checkout-saved.png",
+          "at": 0.75
+        }
+      ]
+    },
+    {
+      "beat": "section",
+      "say": "One deployment decision was when to load the sample records. We could have loaded them on every deploy. We chose a one-time manual load because the batch only needs to run once, and rerunning it during an update could fail or duplicate records. The tradeoff is one extra setup step on a fresh server, and we paid for it: during the outside review the records weren't loaded yet, so two tasks were blocked.",
+      "show": [
+        {
+          "image": "shots/scene6-assets-list.png"
+        },
+        {
+          "image": "shots/scene6-load-step.png",
+          "at": 0.26
+        },
+        {
+          "image": "shots/scene6-summary-counts.png",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "beat": "body",
+      "say": "A question about Kristal's work is how I know the expired count is accurate. She counted the asset list by hand and got thirty-seven, and opening the count shows the matching records, so a technician can trace the total back to each asset.",
+      "show": [
+        {
+          "image": "shots/summary.png"
+        },
+        {
+          "image": "shots/summary-expired-list.png",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "beat": "rehook",
+      "say": "Kristal, what needs attention, and what happens when a technician updates a warranty date?",
+      "show": [
+        {
+          "image": "shots/summary.png"
+        }
+      ]
+    }
+  ]
+}

@@ -65,10 +65,10 @@ python3 scripts/build.py roster-app --confirm      # 6. the MP4 and captions
 2. **Storyboard.** Ask Claude Code to write `storyboard.json` from your
    README's problem walkthrough. Each scene has `say` (the words) and `show`
    (the pictures). Then **each partner rewrites their own scene** in their own
-   words. Run `storyboard.py --confirm` to turn it into `script.md`.
+   words. Run `storyboard.py --confirm` to turn it into `videos/<slug>/script.md`.
 3. **Lint it.** `lint.py` flags the habits that make a script sound
    machine-written. Fix every `block` in `storyboard.json`, and run step 2 again.
-4. **Read it aloud, then voice it.** Read `script.md` out loud, both of you.
+4. **Read it aloud, then voice it.** Read `videos/<slug>/script.md` out loud, both of you.
    If a line sounds like a brochure, rewrite it. Then run `voice.py` with no
    flag to see the credit cost, and with `--confirm` to spend it.
 5. **Slides.** Claude Code draws the slides in `deck.html`, one picture per
