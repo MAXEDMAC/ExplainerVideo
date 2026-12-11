@@ -93,51 +93,92 @@ html.capture .plate { max-width: none; width: 100vw; height: 100vh; margin: 0; b
   <p>The slides from our video, in order.</p>
 </header>
 
-<!-- slides 1-2: the hook, drawn. A tile with a road to a flag; slide 2 adds the marker. -->
-<section class="plate" data-step="1" data-build="1">
-  <h2 class="headline">TODO: the problem, <em>in five words</em></h2>
+<!-- slide 1 (scene 4): the usability test. Three tasks; one done, two blocked by the empty database. -->
+<section class="plate" data-step="1">
+  <h2 class="headline">Our weakest evidence: <em>the usability test</em></h2>
   <div class="art">
-    <svg viewBox="0 0 700 420" aria-hidden="true">
-      <path class="o side" d="M40 210 L350 365 L350 405 L40 250 Z"/>
-      <path class="o side" d="M660 210 L350 365 L350 405 L660 250 Z"/>
-      <path class="o top" d="M350 55 L660 210 L350 365 L40 210 Z"/>
-      <path class="o" fill="none" stroke-width="44" d="M150 205 C 230 270, 300 270, 350 230 S 470 150, 560 205"/>
-      <path fill="none" stroke="var(--dim)" stroke-width="34" stroke-linecap="round" d="M150 205 C 230 270, 300 270, 350 230 S 470 150, 560 205"/>
-      <path fill="none" stroke="var(--fg)" stroke-width="3" stroke-dasharray="12 12" d="M150 205 C 230 270, 300 270, 350 230 S 470 150, 560 205"/>
-      <line class="o" x1="560" y1="205" x2="560" y2="110"/>
-      <path class="o acc" d="M560 110 L610 124 L560 140 Z"/>
-      <g data-part="2"><rect class="o acc" x="232" y="200" width="44" height="44" rx="10"/></g>
+    <svg viewBox="0 0 760 360" aria-hidden="true">
+      <g>
+        <rect class="o top" x="40" y="60" width="200" height="240" rx="22"/>
+        <circle class="o acc" cx="140" cy="180" r="62"/>
+        <path class="o" fill="none" stroke-width="16" d="M110 182 L132 204 L172 158"/>
+      </g>
+      <g>
+        <rect class="o side" x="280" y="60" width="200" height="240" rx="22"/>
+        <circle class="o dim" cx="380" cy="180" r="62"/>
+        <path class="o" fill="none" stroke-width="16" d="M352 152 L408 208 M408 152 L352 208"/>
+      </g>
+      <g>
+        <rect class="o side" x="520" y="60" width="200" height="240" rx="22"/>
+        <circle class="o dim" cx="620" cy="180" r="62"/>
+        <path class="o" fill="none" stroke-width="16" d="M592 152 L648 208 M648 152 L592 208"/>
+      </g>
     </svg>
   </div>
 </section>
-<section class="plate" data-step="2" data-build="2" data-same-as="1"></section>
 
-<!-- slide 3: a numbered list. Copy it and move data-on to light the next item. -->
-<section class="plate" data-step="3" data-on="1">
-  <h2 class="headline">Who built <em>what</em></h2>
-  <ol class="list">
-    <li><span>01</span>TODO: partner A's part</li>
-    <li><span>02</span>TODO: partner B's part</li>
-  </ol>
-</section>
-<section class="plate" data-step="4" data-on="2">
-  <h2 class="headline">Who built <em>what</em></h2>
-  <ol class="list">
-    <li><span>01</span>TODO: partner A's part</li>
-    <li><span>02</span>TODO: partner B's part</li>
-  </ol>
-</section>
-
-<!-- slide 5: the close, drawn. -->
-<section class="plate" data-step="5">
-  <h2 class="headline">Next, <em>TODO</em></h2>
+<!-- slide 2 (scene 5): the baseline against the target. -->
+<section class="plate" data-step="2">
+  <h2 class="headline">Old way: 3 hours. <em>30 seconds?</em></h2>
   <div class="art">
-    <svg viewBox="0 0 500 360" aria-hidden="true">
-      <path class="o side" d="M60 190 L250 285 L250 315 L60 220 Z"/>
-      <path class="o side" d="M440 190 L250 285 L250 315 L440 220 Z"/>
-      <path class="o top" d="M250 95 L440 190 L250 285 L60 190 Z"/>
-      <line class="o" x1="250" y1="190" x2="250" y2="40"/>
-      <path class="o acc" d="M250 40 L330 62 L250 86 Z"/>
+    <svg viewBox="0 0 800 340" aria-hidden="true">
+      <text x="40" y="112" font-size="46">3 hr</text>
+      <rect class="o dim" x="190" y="70" width="570" height="60" rx="14"/>
+      <text x="40" y="252" font-size="46">30 s</text>
+      <rect class="o acc" x="190" y="210" width="26" height="60" rx="8"/>
+      <text x="250" y="256" font-size="64" style="fill: var(--accent)">?</text>
+    </svg>
+  </div>
+</section>
+
+<!-- slide 3 (scene 6): one account type, shared by everyone who signs in. -->
+<section class="plate" data-step="3">
+  <h2 class="headline">One <em>account type</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 700 400" aria-hidden="true">
+      <path class="o side" d="M40 230 L350 385 L350 400 L40 245 Z"/>
+      <path class="o side" d="M660 230 L350 385 L350 400 L660 245 Z"/>
+      <path class="o top" d="M350 75 L660 230 L350 385 L40 230 Z"/>
+      <g>
+        <circle class="o fg" cx="240" cy="150" r="34"/>
+        <path class="o fg" d="M180 250 C 180 200, 300 200, 300 250 Z"/>
+      </g>
+      <g>
+        <circle class="o fg" cx="460" cy="150" r="34"/>
+        <path class="o fg" d="M400 250 C 400 200, 520 200, 520 250 Z"/>
+      </g>
+      <rect class="o acc" x="300" y="250" width="100" height="70" rx="12"/>
+      <path class="o" fill="none" stroke-width="10" d="M325 250 L325 225 C 325 195, 375 195, 375 225 L375 250"/>
+    </svg>
+  </div>
+</section>
+
+<!-- slide 4 (scene 7): check the reviewer's records exist on the server first. -->
+<section class="plate" data-step="4">
+  <h2 class="headline">Check the <em>records</em> first</h2>
+  <div class="art">
+    <svg viewBox="0 0 600 400" aria-hidden="true">
+      <path class="o side" d="M130 90 L130 310 C 130 350, 370 350, 370 310 L370 90 Z"/>
+      <ellipse class="o top" cx="250" cy="90" rx="120" ry="40"/>
+      <path class="o" fill="none" d="M130 165 C 130 205, 370 205, 370 165"/>
+      <path class="o" fill="none" d="M130 240 C 130 280, 370 280, 370 240"/>
+      <circle class="o acc" cx="400" cy="290" r="70"/>
+      <path class="o" fill="none" stroke-width="16" d="M368 292 L392 316 L436 266"/>
+    </svg>
+  </div>
+</section>
+
+<!-- slide 5 (scene 8): the close. Next, time it. -->
+<section class="plate" data-step="5">
+  <h2 class="headline">Next, <em>time it</em></h2>
+  <div class="art">
+    <svg viewBox="0 0 500 400" aria-hidden="true">
+      <rect class="o side" x="225" y="30" width="50" height="40" rx="8"/>
+      <circle class="o top" cx="250" cy="225" r="150"/>
+      <circle class="o" fill="none" cx="250" cy="225" r="118" stroke="var(--dim)" stroke-width="6"/>
+      <path class="o acc" d="M250 225 L250 107 A 118 118 0 0 1 352 166 Z"/>
+      <line class="o" x1="250" y1="225" x2="250" y2="125" stroke-width="10"/>
+      <circle class="o fg" cx="250" cy="225" r="14"/>
     </svg>
   </div>
 </section>

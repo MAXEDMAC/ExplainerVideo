@@ -1,6 +1,7 @@
 {
   "title": "US Endo IT Asset Management - Half B (Kristal Hartfield)",
   "max_seconds": 150,
+  "voice_id": "XrExE9yKIg1WjnnlVkGX",
   "scenes": [
     {"beat": "section",
      "say": "I'm Kristal Hartfield. The dashboard tells us which assets need attention because their warranty or operating-system support is ending soon or already ended. On December ninth, the dashboard showed two warranties due within sixty days and thirty-seven expired.",
