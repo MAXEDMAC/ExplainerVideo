@@ -1,0 +1,315 @@
+1
+00:00:00,000 --> 00:00:01,124
+I'm Corey McMillian.
+
+2
+00:00:01,124 --> 00:00:05,618
+For our project, we replaced US Endo's three separate asset records with
+
+3
+00:00:05,618 --> 00:00:10,113
+one live app where a help-desk technician finds any asset's owner, warranty,
+
+4
+00:00:10,113 --> 00:00:14,607
+and lifecycle dates in one search, and its expired-warranty alert matched a
+
+5
+00:00:14,607 --> 00:00:17,229
+hand count of the live data exactly.
+
+6
+00:00:17,629 --> 00:00:22,071
+Before this, technicians pieced answers together from remote-monitoring software, a Word printer
+
+7
+00:00:22,071 --> 00:00:26,512
+tracker, and an Excel server file, while forty-six of one hundred fifty
+
+8
+00:00:26,512 --> 00:00:29,843
+users were on computers at least five years old.
+
+9
+00:00:30,243 --> 00:00:34,652
+The asset detail brings the assignee, location, warranty end date, and operating-system
+
+10
+00:00:34,652 --> 00:00:39,061
+end-of-life date together, which means a technician can check who has a
+
+11
+00:00:39,061 --> 00:00:42,735
+machine and whether it's due for replacement in one place.
+
+12
+00:00:43,135 --> 00:00:46,713
+From our public page, a technician can sign in and go straight
+
+13
+00:00:46,713 --> 00:00:47,607
+to the inventory.
+
+14
+00:00:47,607 --> 00:00:51,184
+If I try to open the dashboard while signed out, the app
+
+15
+00:00:51,184 --> 00:00:52,377
+sends me to sign-in.
+
+16
+00:00:52,777 --> 00:00:57,014
+I'll search for a fictional asset by hostname, open its detail, and
+
+17
+00:00:57,014 --> 00:00:58,073
+check it out.
+
+18
+00:00:58,073 --> 00:01:00,544
+At midpoint, checkout left assets marked unassigned.
+
+19
+00:01:00,544 --> 00:01:04,781
+Our Phase Seven retest confirmed that checkout set both the status and
+
+20
+00:01:04,781 --> 00:01:05,487
+the assignee.
+
+21
+00:01:05,487 --> 00:01:09,724
+The app stops me if I leave the date or location blank.
+
+22
+00:01:09,724 --> 00:01:13,961
+Once I provide both, the assignment shows who received the asset, which
+
+23
+00:01:13,961 --> 00:01:18,198
+means the help desk can see who took the equipment and follow
+
+24
+00:01:18,198 --> 00:01:18,551
+up.
+
+25
+00:01:18,951 --> 00:01:22,176
+One deployment decision was when to load the sample records.
+
+26
+00:01:22,176 --> 00:01:24,757
+We could have loaded them on every deploy.
+
+27
+00:01:24,757 --> 00:01:28,627
+We chose a one-time manual load because the batch only needs to
+
+28
+00:01:28,627 --> 00:01:32,497
+run once, and rerunning it during an update could fail or duplicate
+
+29
+00:01:32,497 --> 00:01:32,820
+records.
+
+30
+00:01:32,820 --> 00:01:36,690
+The tradeoff is one extra setup step on a fresh server, and
+
+31
+00:01:36,690 --> 00:01:40,561
+we paid for it: during the outside review the records weren't loaded
+
+32
+00:01:40,561 --> 00:01:42,496
+yet, so two tasks were blocked.
+
+33
+00:01:42,896 --> 00:01:46,603
+A question about Kristal's work is how I know the expired count
+
+34
+00:01:46,603 --> 00:01:47,220
+is accurate.
+
+35
+00:01:47,220 --> 00:01:50,927
+She counted the asset list by hand and got thirty-seven, and opening
+
+36
+00:01:50,927 --> 00:01:54,633
+the count shows the matching records, so a technician can trace the
+
+37
+00:01:54,633 --> 00:01:56,178
+total back to each asset.
+
+38
+00:01:56,578 --> 00:02:00,479
+Kristal, what needs attention, and what happens when a technician updates a
+
+39
+00:02:00,479 --> 00:02:01,129
+warranty date?
+
+40
+00:02:01,533 --> 00:02:02,868
+I'm Kristal Hartfield.
+
+41
+00:02:02,868 --> 00:02:08,206
+The dashboard tells us which assets need attention because their warranty or
+
+42
+00:02:08,206 --> 00:02:11,764
+operating-system support is ending soon or already ended.
+
+43
+00:02:11,764 --> 00:02:17,103
+On December ninth, the dashboard showed two warranties due within sixty days
+
+44
+00:02:17,103 --> 00:02:18,437
+and thirty-seven expired.
+
+45
+00:02:18,837 --> 00:02:22,910
+I'll update one fictional warranty date, save it, and return to the
+
+46
+00:02:22,910 --> 00:02:23,249
+dashboard.
+
+47
+00:02:23,249 --> 00:02:27,321
+The total moves when the saved date crosses the reporting cutoff, which
+
+48
+00:02:27,321 --> 00:02:31,394
+means the help desk can see what needs attention without opening every
+
+49
+00:02:31,394 --> 00:02:32,073
+asset record.
+
+50
+00:02:32,473 --> 00:02:37,109
+We didn't build three dashboard totals our charter promised: available, assigned, and
+
+51
+00:02:37,109 --> 00:02:38,268
+assets by age.
+
+52
+00:02:38,268 --> 00:02:42,905
+In Phase Seven we fixed the empty live database and the login
+
+53
+00:02:42,905 --> 00:02:45,996
+first, and left those totals for this phase.
+
+54
+00:02:45,996 --> 00:02:50,632
+The tradeoff is that a manager still filters the asset list to
+
+55
+00:02:50,632 --> 00:02:51,792
+get those numbers.
+
+56
+00:02:52,192 --> 00:02:55,249
+Our weakest evidence is the outside usability test.
+
+57
+00:02:55,249 --> 00:02:59,835
+Francis Hampton found her way around, but the live database was empty
+
+58
+00:02:59,835 --> 00:03:04,421
+during her November twentieth review, so she couldn't complete two of her
+
+59
+00:03:04,421 --> 00:03:05,185
+three tasks.
+
+60
+00:03:05,185 --> 00:03:09,771
+She also found that clicking a dashboard count crashed the page; that's
+
+61
+00:03:09,771 --> 00:03:10,535
+fixed now.
+
+62
+00:03:10,935 --> 00:03:14,783
+We still don't know how long Francis would take to find an
+
+63
+00:03:14,783 --> 00:03:17,348
+asset's owner and warranty on the populated build.
+
+64
+00:03:17,348 --> 00:03:21,196
+We recorded a baseline of about three hours across the old systems.
+
+65
+00:03:21,196 --> 00:03:25,044
+To find out whether we meet the thirty-second target, I'd ask her
+
+66
+00:03:25,044 --> 00:03:28,892
+to repeat that lookup on the live app, unaided, and record her
+
+67
+00:03:28,892 --> 00:03:31,137
+time and whether both answers were correct.
+
+68
+00:03:31,537 --> 00:03:35,633
+A question about Corey's build is why we used one account type.
+
+69
+00:03:35,633 --> 00:03:39,729
+We considered separate manager and technician views, and our risk plan kept
+
+70
+00:03:39,729 --> 00:03:42,801
+one account type to fit the time we had.
+
+71
+00:03:42,801 --> 00:03:46,897
+When the course required a login, we added sign-in and kept that
+
+72
+00:03:46,897 --> 00:03:47,921
+single account type.
+
+73
+00:03:47,921 --> 00:03:52,017
+The tradeoff is that signed-in users share the same level of access.
+
+74
+00:03:52,417 --> 00:03:56,772
+Next time, I'd confirm the reviewer's exact asset and user records exist
+
+75
+00:03:56,772 --> 00:03:59,312
+on the deployed server before the session.
+
+76
+00:03:59,312 --> 00:04:02,215
+A working login alone didn't tell us that.
+
+77
+00:04:02,615 --> 00:04:05,437
+We've shown what the app does with populated records.
+
+78
+00:04:05,437 --> 00:04:09,198
+The next step is measuring how quickly a technician can use it
+
+79
+00:04:09,198 --> 00:04:10,139
+on their own.
